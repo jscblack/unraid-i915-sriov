@@ -1,7 +1,7 @@
 <?xml version='1.0' standalone='yes'?>
 <!DOCTYPE PLUGIN [
   <!ENTITY name      "i915-sriov">
-  <!ENTITY author    "giganode">
+  <!ENTITY author    "jscblack">
   <!ENTITY version   "2023.11.22">
   <!ENTITY launch    "Settings/intel-&name;">
   <!ENTITY gitURL    "https://github.com/&author;/unraid-&name;/raw/master">
@@ -22,6 +22,9 @@
 
 
 <CHANGES>
+
+### 2026.08.22
+- Self-hosted fork: driver package releases now come from jscblack/unraid-i915-sriov.
 
 ### 2024.02.19
 - Forked repository from ich777.
@@ -110,7 +113,7 @@ fi
 
 check() {
 if ! ls -1 &packages;/${KERNEL_V%%-*}/ | grep -q "${PACKAGE}" ; then
-  LAT_PACKAGE="$(wget -qO- https://api.github.com/repos/giganode/unraid-i915-sriov/releases/tags/${KERNEL_V} | jq -r '.assets[].name' | grep "${PACKAGE}" | grep -E -v '\.md5$' | sort -V | tail -1)"
+  LAT_PACKAGE="$(wget -qO- https://api.github.com/repos/jscblack/unraid-i915-sriov/releases/tags/${KERNEL_V} | jq -r '.assets[].name' | grep "${PACKAGE}" | grep -E -v '\.md5$' | sort -V | tail -1)"
   echo
   echo "------------------Downloading SR-IOV package, please wait...!-----------------"
   echo "----------This could take some time, please don't close this window!----------"
@@ -182,7 +185,7 @@ fi
 #Define Variables
 KERNEL_V="$(uname -r)"
 PACKAGE="i915-sriov"
-DL_URL="https://github.com/giganode/unraid-i915-sriov/releases/download/$KERNEL_V"
+DL_URL="https://github.com/jscblack/unraid-i915-sriov/releases/download/$KERNEL_V"
 
 if [ ! -d "&packages;/${KERNEL_V%%-*}" ]; then
   mkdir -p "&packages;/${KERNEL_V%%-*}"
@@ -311,4 +314,3 @@ echo "-----------------------------------------------------------"
 </FILE>
 
 </PLUGIN>
-
